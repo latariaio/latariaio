@@ -5,7 +5,17 @@ const LOGIN = process.env.PROFILE_LOGIN ?? 'latariaio';
 const TOKEN = process.env.GITHUB_TOKEN;
 const WIDTH = 420;
 const HEIGHT = 300;
-const MAX_LANGUAGES = 5;
+const MAX_LANGUAGES = 4;
+
+const COLORS = {
+  cream: '#F7EFE0',
+  pink: '#E91E7A',
+  mustard: '#F2B705',
+  teal: '#0E7C86',
+  black: '#141414',
+};
+// Uma cor por linguagem, da mais usada para a menos usada; a última é a de "outras".
+const LANGUAGE_COLORS = [COLORS.pink, COLORS.mustard, COLORS.teal, COLORS.cream, '#8A867E'];
 
 const TEXTS = {
   en: {
@@ -45,7 +55,7 @@ const QUERY = `query ($login: String!) {
       nodes {
         name
         pushedAt
-        languages(first: 20) { edges { size node { name color } } }
+        languages(first: 20) { edges { size node { name } } }
       }
     }
   }
@@ -73,7 +83,7 @@ function summarizeLanguages(repositories) {
   for (const repository of repositories) {
     if (repository.name === LOGIN || Date.parse(repository.pushedAt) < oneYearAgo) continue;
     for (const { size, node } of repository.languages.edges) {
-      const current = totals.get(node.name) ?? { name: node.name, color: node.color, size: 0 };
+      const current = totals.get(node.name) ?? { name: node.name, size: 0 };
       current.size += size;
       totals.set(node.name, current);
     }
@@ -82,8 +92,8 @@ function summarizeLanguages(repositories) {
   const totalSize = sorted.reduce((sum, language) => sum + language.size, 0);
   const top = sorted.slice(0, MAX_LANGUAGES);
   const rest = totalSize - top.reduce((sum, language) => sum + language.size, 0);
-  if (rest > 0) top.push({ name: null, color: '#8a938d', size: rest });
-  return top.map((language) => ({ ...language, share: language.size / totalSize }));
+  if (rest > 0) top.push({ name: null, size: rest });
+  return top.map((language, index) => ({ ...language, color: LANGUAGE_COLORS[index], share: language.size / totalSize }));
 }
 
 const escapeXml = (value) =>
@@ -94,8 +104,8 @@ const font = readFileSync(new URL('./fonts/GeistMono-Medium.woff2', import.meta.
 
 function renderCard(label, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" aria-label="${escapeXml(label)}">
-<style>@font-face{font-family:GM;src:url(data:font/woff2;base64,${font})}text{font-family:GM,monospace;fill:#f2f3f1}.muted{fill:#a4aea8;font-size:12px}.title{font-size:16px;fill:#5fd38d}.value{font-size:28px}.item{font-size:14px}</style>
-<path fill="#0d1114" stroke="#263a31" stroke-width="2" d="M5 1h410v4h4v290h-4v4H5v-4H1V5h4z"/>
+<style>@font-face{font-family:GM;src:url(data:font/woff2;base64,${font})}text{font-family:GM,monospace;fill:${COLORS.cream}}.muted{fill-opacity:.75;font-size:12px}.title{font-size:16px;fill:${COLORS.mustard}}.value{font-size:28px}.item{font-size:14px}</style>
+<path fill="${COLORS.black}" stroke="${COLORS.teal}" stroke-width="2" d="M5 1h410v4h4v290h-4v4H5v-4H1V5h4z"/>
 <text class="title" x="24" y="36">${escapeXml(label)}</text>
 ${body}
 </svg>
@@ -124,7 +134,7 @@ function renderActivity(collection, text) {
   const bars = weekly
     .map((count, index) => {
       const height = count === 0 ? 2 : Math.max(4, Math.round((count / peak) * 130));
-      const color = count === 0 ? '#263a31' : '#5fd38d';
+      const color = count === 0 ? COLORS.teal : COLORS.pink;
       return `<rect x="${(24 + index * barStep).toFixed(1)}" y="${264 - height}" width="${(barStep - 2).toFixed(1)}" height="${height}" fill="${color}"/>`;
     })
     .join('');
@@ -144,7 +154,7 @@ function renderLanguages(languages, text) {
 
   const rows = languages
     .map(({ name, share, color }, index) => {
-      const y = 102 + index * 27;
+      const y = 106 + index * 31;
       const percent = share.toLocaleString(text.locale, { style: 'percent', maximumFractionDigits: 1 });
       return `<rect x="24" y="${y - 10}" width="10" height="10" fill="${color}"/><text class="item" x="46" y="${y}">${escapeXml(name ?? text.other)}</text><text class="item" x="396" y="${y}" text-anchor="end">${percent}</text>`;
     })

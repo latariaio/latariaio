@@ -29,19 +29,19 @@ Built with NestJS, Prisma, PostgreSQL, Vue 3 and Tailwind CSS, with API tests ag
   <img src="assets/icons/typescript.svg" width="48" height="48" alt="TypeScript" title="TypeScript">
   <img src="assets/icons/nodejs.svg" width="48" height="48" alt="Node.js" title="Node.js">
   <img src="assets/icons/express.svg" width="48" height="48" alt="Express" title="Express">
-  <img src="assets/icons/vue.svg" width="48" height="48" alt="Vue" title="Vue">
-  <img src="assets/icons/tailwindcss.svg" width="48" height="48" alt="Tailwind CSS" title="Tailwind CSS">
   <img src="assets/icons/prisma.svg" width="48" height="48" alt="Prisma" title="Prisma">
   <img src="assets/icons/zod.svg" width="48" height="48" alt="Zod" title="Zod">
   <img src="assets/icons/vitest.svg" width="48" height="48" alt="Vitest" title="Vitest">
+  <img src="assets/icons/vue.svg" width="48" height="48" alt="Vue" title="Vue">
+  <img src="assets/icons/tailwindcss.svg" width="48" height="48" alt="Tailwind CSS" title="Tailwind CSS">
+  <img src="assets/icons/react.svg" width="48" height="48" alt="React" title="React">
+  <img src="assets/icons/nextjs.svg" width="48" height="48" alt="Next.js" title="Next.js">
+  <img src="assets/icons/flutter.svg" width="48" height="48" alt="Flutter" title="Flutter">
   <img src="assets/icons/postgresql.svg" width="48" height="48" alt="PostgreSQL" title="PostgreSQL">
   <img src="assets/icons/mysql.svg" width="48" height="48" alt="MySQL" title="MySQL">
   <img src="assets/icons/docker.svg" width="48" height="48" alt="Docker" title="Docker">
   <img src="assets/icons/digitalocean.svg" width="48" height="48" alt="DigitalOcean" title="DigitalOcean">
   <img src="assets/icons/git.svg" width="48" height="48" alt="Git" title="Git">
-  <img src="assets/icons/flutter.svg" width="48" height="48" alt="Flutter" title="Flutter">
-  <img src="assets/icons/react.svg" width="48" height="48" alt="React" title="React">
-  <img src="assets/icons/nextjs.svg" width="48" height="48" alt="Next.js" title="Next.js">
 </p>
 
 <h2 align="center">GitHub activity</h2>
