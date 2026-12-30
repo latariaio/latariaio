@@ -1,0 +1,166 @@
+// Gera os cartões de atividade do README com dados públicos do GitHub.
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const LOGIN = process.env.PROFILE_LOGIN ?? 'latariaio';
+const TOKEN = process.env.GITHUB_TOKEN;
+const WIDTH = 420;
+const HEIGHT = 300;
+const MAX_LANGUAGES = 5;
+
+const TEXTS = {
+  en: {
+    locale: 'en-US',
+    activity: 'Contributions in the last year',
+    total: 'Total',
+    activeDays: 'Active days',
+    pullRequests: 'Pull requests',
+    languages: 'Languages I used this year',
+    scope: 'By code size, in public repositories',
+    other: 'Other',
+    updated: 'Updated',
+  },
+  pt: {
+    locale: 'pt-BR',
+    activity: 'Contribuições no último ano',
+    total: 'Total',
+    activeDays: 'Dias ativos',
+    pullRequests: 'Pull requests',
+    languages: 'Linguagens que usei este ano',
+    scope: 'Por volume de código, em repos públicos',
+    other: 'Outras',
+    updated: 'Atualizado em',
+  },
+};
+
+const QUERY = `query ($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      totalPullRequestContributions
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { contributionCount } }
+      }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: { field: PUSHED_AT, direction: DESC }) {
+      nodes {
+        name
+        pushedAt
+        languages(first: 20) { edges { size node { name color } } }
+      }
+    }
+  }
+}`;
+
+async function fetchProfile() {
+  // PROFILE_DATA permite testar o desenho sem chamar a API.
+  if (process.env.PROFILE_DATA) return JSON.parse(readFileSync(process.env.PROFILE_DATA, 'utf8'));
+  if (!TOKEN) throw new Error('GITHUB_TOKEN não definido');
+
+  const response = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: QUERY, variables: { login: LOGIN } }),
+  });
+  if (!response.ok) throw new Error(`GitHub respondeu ${response.status}`);
+  const { data, errors } = await response.json();
+  if (errors) throw new Error(errors.map((error) => error.message).join('; '));
+  return data.user;
+}
+
+function summarizeLanguages(repositories) {
+  const oneYearAgo = Date.now() - 365 * 24 * 60 * 60 * 1000;
+  const totals = new Map();
+  for (const repository of repositories) {
+    if (repository.name === LOGIN || Date.parse(repository.pushedAt) < oneYearAgo) continue;
+    for (const { size, node } of repository.languages.edges) {
+      const current = totals.get(node.name) ?? { name: node.name, color: node.color, size: 0 };
+      current.size += size;
+      totals.set(node.name, current);
+    }
+  }
+  const sorted = [...totals.values()].sort((a, b) => b.size - a.size);
+  const totalSize = sorted.reduce((sum, language) => sum + language.size, 0);
+  const top = sorted.slice(0, MAX_LANGUAGES);
+  const rest = totalSize - top.reduce((sum, language) => sum + language.size, 0);
+  if (rest > 0) top.push({ name: null, color: '#8a938d', size: rest });
+  return top.map((language) => ({ ...language, share: language.size / totalSize }));
+}
+
+const escapeXml = (value) =>
+  String(value).replace(/[<>&"]/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[char]);
+
+// A fonte vai embutida porque o GitHub bloqueia fontes externas em SVG.
+const font = readFileSync(new URL('./fonts/GeistMono-Medium.woff2', import.meta.url)).toString('base64');
+
+function renderCard(label, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" aria-label="${escapeXml(label)}">
+<style>@font-face{font-family:GM;src:url(data:font/woff2;base64,${font})}text{font-family:GM,monospace;fill:#f2f3f1}.muted{fill:#a4aea8;font-size:12px}.title{font-size:16px;fill:#5fd38d}.value{font-size:28px}.item{font-size:14px}</style>
+<path fill="#0d1114" stroke="#263a31" stroke-width="2" d="M5 1h410v4h4v290h-4v4H5v-4H1V5h4z"/>
+<text class="title" x="24" y="36">${escapeXml(label)}</text>
+${body}
+</svg>
+`;
+}
+
+function renderActivity(collection, text) {
+  const { totalContributions, weeks } = collection.contributionCalendar;
+  const weekly = weeks.map((week) => week.contributionDays.reduce((sum, day) => sum + day.contributionCount, 0));
+  const activeDays = weeks.flatMap((week) => week.contributionDays).filter((day) => day.contributionCount > 0).length;
+  const peak = Math.max(...weekly, 1);
+  const barStep = 372 / weekly.length;
+
+  const values = [
+    [text.total, totalContributions],
+    [text.activeDays, activeDays],
+    [text.pullRequests, collection.totalPullRequestContributions],
+  ]
+    .map(
+      ([name, value], index) =>
+        `<text class="value" x="${24 + index * 128}" y="82">${value.toLocaleString(text.locale)}</text><text class="muted" x="${24 + index * 128}" y="102">${name}</text>`,
+    )
+    .join('');
+
+  // Uma barra por semana, da mais antiga para a mais recente.
+  const bars = weekly
+    .map((count, index) => {
+      const height = count === 0 ? 2 : Math.max(4, Math.round((count / peak) * 130));
+      const color = count === 0 ? '#263a31' : '#5fd38d';
+      return `<rect x="${(24 + index * barStep).toFixed(1)}" y="${264 - height}" width="${(barStep - 2).toFixed(1)}" height="${height}" fill="${color}"/>`;
+    })
+    .join('');
+
+  return renderCard(text.activity, values + bars);
+}
+
+function renderLanguages(languages, text) {
+  let offset = 24;
+  const segments = languages
+    .map(({ share, color }) => {
+      const segment = `<rect x="${offset.toFixed(1)}" y="58" width="${(share * 372).toFixed(1)}" height="12" fill="${color}"/>`;
+      offset += share * 372;
+      return segment;
+    })
+    .join('');
+
+  const rows = languages
+    .map(({ name, share, color }, index) => {
+      const y = 102 + index * 27;
+      const percent = share.toLocaleString(text.locale, { style: 'percent', maximumFractionDigits: 1 });
+      return `<rect x="24" y="${y - 10}" width="10" height="10" fill="${color}"/><text class="item" x="46" y="${y}">${escapeXml(name ?? text.other)}</text><text class="item" x="396" y="${y}" text-anchor="end">${percent}</text>`;
+    })
+    .join('');
+
+  const date = new Date().toLocaleDateString(text.locale, { timeZone: 'America/Belem', dateStyle: 'medium' });
+  const footer = `<text class="muted" x="24" y="262">${text.scope}</text><text class="muted" x="24" y="280">${text.updated} ${date}</text>`;
+  return renderCard(text.languages, segments + rows + footer);
+}
+
+const profile = await fetchProfile();
+const languages = summarizeLanguages(profile.repositories.nodes);
+if (languages.length === 0) throw new Error('Nenhuma linguagem encontrada nos repositórios públicos');
+
+for (const [language, text] of Object.entries(TEXTS)) {
+  const target = (name) => new URL(`../assets/${name}-${language}.svg`, import.meta.url);
+  writeFileSync(target('activity'), renderActivity(profile.contributionsCollection, text));
+  writeFileSync(target('languages'), renderLanguages(languages, text));
+}
