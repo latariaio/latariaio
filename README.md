@@ -15,13 +15,13 @@ I'm Matheus, a full stack developer from Belém, in the Brazilian Amazon. I've b
 
 <h2 align="center">Featured project</h2>
 
-<p align="center"><a href="https://demo.juntosefazdesafio.mtths.com.br"><img src="assets/store.png" width="640" alt="Home page of the Loja Digital demo store"></a></p>
+<p align="center"><img src="assets/dashboard.png" width="720" alt="Home screen of the finance dashboard, with sample data"></p>
 
-**Loja Digital: checkout with Pix and cards**
+**Finance dashboard**
 
-A digital product store I built for a full stack challenge, with Node.js, PostgreSQL and Vue 3. It prevents duplicate charges, verifies signed webhooks and tests the API against a real database. This is a demo, so no money is charged.
+A web app I built to track personal spending. It shows spending by month and category, follows each credit card's open bill and limit, records subscriptions automatically and accepts expenses sent by an assistant through a webhook.
 
-[Open the store](https://demo.juntosefazdesafio.mtths.com.br) | [API docs](https://demo-api.juntosefazdesafio.mtths.com.br/api/docs) | [API code](https://github.com/latariaio/juntosefaz-desafio) | [Front-end code](https://github.com/latariaio/juntosefaz-desafio-frontend)
+Built with NestJS, Prisma, PostgreSQL, Vue 3 and Tailwind CSS, with API tests against a real database. The code is private, and the screenshot uses sample data.
 
 <h2 align="center">Tech stack</h2>
 

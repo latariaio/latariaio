@@ -15,13 +15,13 @@ Sou o Matheus, desenvolvedor full stack de Belém, na Amazônia. Trabalho com so
 
 <h2 align="center">Projeto em destaque</h2>
 
-<p align="center"><a href="https://demo.juntosefazdesafio.mtths.com.br"><img src="assets/store.png" width="640" alt="Página inicial da loja de demonstração Loja Digital"></a></p>
+<p align="center"><img src="assets/dashboard.png" width="720" alt="Tela inicial do dashboard financeiro, com dados fictícios"></p>
 
-**Loja Digital: checkout com Pix e cartão**
+**Dashboard financeiro**
 
-Loja de produtos digitais que fiz para um desafio full stack, com Node.js, PostgreSQL e Vue 3. Ela evita cobrança duplicada, confere webhooks assinados e testa a API contra um banco real. É uma demonstração: nenhum valor é cobrado.
+Aplicativo web que criei para acompanhar gastos pessoais. Ele mostra os gastos por mês e categoria, acompanha a fatura aberta e o limite de cada cartão, lança assinaturas automaticamente e recebe gastos enviados por um assistente via webhook.
 
-[Abrir a loja](https://demo.juntosefazdesafio.mtths.com.br) | [Documentação da API](https://demo-api.juntosefazdesafio.mtths.com.br/api/docs) | [Código da API](https://github.com/latariaio/juntosefaz-desafio) | [Código do front-end](https://github.com/latariaio/juntosefaz-desafio-frontend)
+Feito com NestJS, Prisma, PostgreSQL, Vue 3 e Tailwind CSS, com testes da API contra um banco real. O código é privado, e a imagem usa dados fictícios.
 
 <h2 align="center">Tecnologias</h2>
 
