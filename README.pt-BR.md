@@ -47,8 +47,8 @@ Loja de produtos digitais que fiz para um desafio full stack, com Node.js, Postg
 <h2 align="center">Atividade no GitHub</h2>
 
 <p align="center">
-  <img src="assets/activity-pt.svg" width="49%" alt="Contribuições no último ano">
-  <img src="assets/languages-pt.svg" width="49%" alt="Linguagens usadas em repositórios públicos">
+  <img src="assets/activity-pt.svg" width="400" alt="Contribuições no último ano">
+  <img src="assets/languages-pt.svg" width="400" alt="Linguagens usadas em repositórios públicos">
 </p>
 
 <h2 align="center">Contato</h2>

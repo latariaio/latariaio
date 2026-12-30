@@ -47,8 +47,8 @@ A digital product store I built for a full stack challenge, with Node.js, Postgr
 <h2 align="center">GitHub activity</h2>
 
 <p align="center">
-  <img src="assets/activity-en.svg" width="49%" alt="Contributions in the last year">
-  <img src="assets/languages-en.svg" width="49%" alt="Languages used in public repositories">
+  <img src="assets/activity-en.svg" width="400" alt="Contributions in the last year">
+  <img src="assets/languages-en.svg" width="400" alt="Languages used in public repositories">
 </p>
 
 <h2 align="center">Contact</h2>
