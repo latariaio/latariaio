@@ -1,18 +1,15 @@
 <p align="right"><a href="README.md">English</a> | <b>Português</b></p>
 
-<img src="assets/banner-pt.png" width="100%" alt="Matheus Monteiro, desenvolvedor full stack em Belém. Pixel art do mercado Ver-o-Peso à noite.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-pt.png">
+  <img src="assets/hero-pt.webp" width="100%" alt="Oi, eu sou o Matheus, desenvolvedor full stack em Belém. Ao lado, o robô da lataria.io mexe a cabeça.">
+</picture>
 
 <p align="center"><img src="assets/typing-pt.svg" alt="APIs em Node.js, interfaces em Vue 3, bancos PostgreSQL e deploy com Docker"></p>
 
-<h2 align="center">Vídeo de apresentação</h2>
-
-<p align="center"><a href="assets/video/reel-pt.mp4"><img src="assets/video/reel-pt.webp" width="720" alt="Trecho animado do vídeo de apresentação de Matheus, com um robô que mostra tecnologias e projetos"></a></p>
-
-<p align="center"><a href="assets/video/reel-pt.mp4">Assistir ao vídeo completo, com som (58 segundos)</a></p>
-
 <h2 align="center">Sobre mim</h2>
 
-Sou o Matheus, desenvolvedor full stack de Belém, na Amazônia. Trabalho com software desde 2018 e hoje meu foco é **Node.js e Vue**, da API à tela e ao deploy.
+Sou o Matheus Monteiro, também conhecido como lataria.io, desenvolvedor full stack de Belém, na Amazônia. Trabalho com software desde 2018 e hoje meu foco é **Node.js e Vue**, da API à tela e ao deploy.
 
 - 🧾 Criei a calculadora que uma estamparia usa para fazer orçamentos, e ela funciona sem internet
 - 🤖 Criei do zero o backend de uma plataforma de cobrança com IA, hoje em produção
@@ -32,6 +29,7 @@ Feito com NestJS, Prisma, PostgreSQL, Vue 3 e Tailwind CSS, com testes da API co
 <h2 align="center">Tecnologias</h2>
 
 <p align="center">
+  <img src="assets/robot-looking-down.png" width="150" alt=""><br>
   <img src="assets/icons/typescript.svg" width="48" height="48" alt="TypeScript" title="TypeScript">
   <img src="assets/icons/nodejs.svg" width="48" height="48" alt="Node.js" title="Node.js">
   <img src="assets/icons/express.svg" width="48" height="48" alt="Express" title="Express">
@@ -58,6 +56,8 @@ Feito com NestJS, Prisma, PostgreSQL, Vue 3 e Tailwind CSS, com testes da API co
 </p>
 
 <h2 align="center">Contato</h2>
+
+<img src="assets/footer-pt.png" width="100%" alt="Tem uma ideia? Bora construir.">
 
 <p align="center">
   <a href="https://mtths.com.br"><img src="assets/button-portfolio-pt.svg" height="40" alt="Portfólio"></a>

@@ -99,13 +99,15 @@ function summarizeLanguages(repositories) {
 const escapeXml = (value) =>
   String(value).replace(/[<>&"]/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[char]);
 
-// A fonte vai embutida porque o GitHub bloqueia fontes externas em SVG.
-const font = readFileSync(new URL('./fonts/GeistMono-Medium.woff2', import.meta.url)).toString('base64');
+// As fontes vão embutidas porque o GitHub bloqueia fontes externas em SVG.
+const readFont = (name) => readFileSync(new URL(`./fonts/${name}.woff2`, import.meta.url)).toString('base64');
+const monoFont = readFont('GeistMono-Medium');
+const sansFont = readFont('Geist-SemiBold');
 
 function renderCard(label, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" aria-label="${escapeXml(label)}">
-<style>@font-face{font-family:GM;src:url(data:font/woff2;base64,${font})}text{font-family:GM,monospace;fill:${COLORS.cream}}.muted{fill-opacity:.75;font-size:12px}.title{font-size:16px;fill:${COLORS.mustard}}.value{font-size:28px}.item{font-size:14px}</style>
-<path fill="${COLORS.black}" stroke="${COLORS.teal}" stroke-width="2" d="M5 1h410v4h4v290h-4v4H5v-4H1V5h4z"/>
+<style>@font-face{font-family:GM;src:url(data:font/woff2;base64,${monoFont})}@font-face{font-family:GS;src:url(data:font/woff2;base64,${sansFont})}text{font-family:GS,sans-serif;fill:${COLORS.cream}}.muted{font-family:GM,monospace;fill-opacity:.75;font-size:12px}.title{font-size:19px;letter-spacing:-.4px;fill:${COLORS.mustard}}.value{font-size:34px;letter-spacing:-1px}.item{font-size:15px}</style>
+<rect x="1" y="1" width="${WIDTH - 2}" height="${HEIGHT - 2}" rx="20" fill="${COLORS.black}" stroke="${COLORS.teal}" stroke-width="2"/>
 <text class="title" x="24" y="36">${escapeXml(label)}</text>
 ${body}
 </svg>
@@ -135,7 +137,7 @@ function renderActivity(collection, text) {
     .map((count, index) => {
       const height = count === 0 ? 2 : Math.max(4, Math.round((count / peak) * 130));
       const color = count === 0 ? COLORS.teal : COLORS.pink;
-      return `<rect x="${(24 + index * barStep).toFixed(1)}" y="${264 - height}" width="${(barStep - 2).toFixed(1)}" height="${height}" fill="${color}"/>`;
+      return `<rect x="${(24 + index * barStep).toFixed(1)}" y="${264 - height}" width="${(barStep - 2).toFixed(1)}" height="${height}" rx="1.5" fill="${color}"/>`;
     })
     .join('');
 
@@ -156,7 +158,7 @@ function renderLanguages(languages, text) {
     .map(({ name, share, color }, index) => {
       const y = 106 + index * 31;
       const percent = share.toLocaleString(text.locale, { style: 'percent', maximumFractionDigits: 1 });
-      return `<rect x="24" y="${y - 10}" width="10" height="10" fill="${color}"/><text class="item" x="46" y="${y}">${escapeXml(name ?? text.other)}</text><text class="item" x="396" y="${y}" text-anchor="end">${percent}</text>`;
+      return `<rect x="24" y="${y - 11}" width="12" height="12" rx="4" fill="${color}"/><text class="item" x="46" y="${y}">${escapeXml(name ?? text.other)}</text><text class="item" x="396" y="${y}" text-anchor="end">${percent}</text>`;
     })
     .join('');
 

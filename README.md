@@ -1,18 +1,15 @@
 <p align="right"><b>English</b> | <a href="README.pt-BR.md">Português</a></p>
 
-<img src="assets/banner-en.png" width="100%" alt="Matheus Monteiro, full stack developer in Brazil. Pixel art of the Ver-o-Peso market in Belém at night.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-en.png">
+  <img src="assets/hero-en.webp" width="100%" alt="Hi, I'm Matheus, full stack developer in Brazil. Beside the text, the lataria.io robot moves its head.">
+</picture>
 
 <p align="center"><img src="assets/typing-en.svg" alt="Node.js APIs, Vue 3 interfaces, PostgreSQL databases and Docker deploys"></p>
 
-<h2 align="center">Intro video</h2>
-
-<p align="center"><a href="assets/video/reel-en.mp4"><img src="assets/video/reel-en.webp" width="720" alt="Animated clip from Matheus's intro video, with a robot presenting technologies and projects"></a></p>
-
-<p align="center"><a href="assets/video/reel-en.mp4">Watch the full video, with sound (58 seconds)</a></p>
-
 <h2 align="center">About me</h2>
 
-I'm Matheus, a full stack developer from Belém, in the Brazilian Amazon. I've been building software since 2018, and today I focus on **Node.js and Vue**, from the API to the screen to the deploy.
+I'm Matheus Monteiro, also known as lataria.io, a full stack developer from Belém, in the Brazilian Amazon. I've been building software since 2018, and today I focus on **Node.js and Vue**, from the API to the screen to the deploy.
 
 - 🧾 I built the quote calculator that a print shop uses to price orders, and it works offline
 - 🤖 I built the backend of an AI debt collection platform from scratch, now in production
@@ -32,6 +29,7 @@ Built with NestJS, Prisma, PostgreSQL, Vue 3 and Tailwind CSS, with API tests ag
 <h2 align="center">Tech stack</h2>
 
 <p align="center">
+  <img src="assets/robot-looking-down.png" width="150" alt=""><br>
   <img src="assets/icons/typescript.svg" width="48" height="48" alt="TypeScript" title="TypeScript">
   <img src="assets/icons/nodejs.svg" width="48" height="48" alt="Node.js" title="Node.js">
   <img src="assets/icons/express.svg" width="48" height="48" alt="Express" title="Express">
@@ -58,6 +56,8 @@ Built with NestJS, Prisma, PostgreSQL, Vue 3 and Tailwind CSS, with API tests ag
 </p>
 
 <h2 align="center">Contact</h2>
+
+<img src="assets/footer-en.png" width="100%" alt="Got an idea? Let's build it.">
 
 <p align="center">
   <a href="https://mtths.com.br"><img src="assets/button-portfolio-en.svg" height="40" alt="Portfolio"></a>
