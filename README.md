@@ -4,6 +4,12 @@
 
 <p align="center"><img src="assets/typing-en.svg" alt="Node.js APIs, Vue 3 interfaces, PostgreSQL databases and Docker deploys"></p>
 
+<h2 align="center">Intro video</h2>
+
+<p align="center"><a href="assets/video/reel-en.mp4"><img src="assets/video/reel-en.webp" width="720" alt="Animated clip from Matheus's intro video, with a robot presenting technologies and projects"></a></p>
+
+<p align="center"><a href="assets/video/reel-en.mp4">Watch the full video, with sound (58 seconds)</a></p>
+
 <h2 align="center">About me</h2>
 
 I'm Matheus, a full stack developer from Belém, in the Brazilian Amazon. I've been building software since 2018, and today I focus on **Node.js and Vue**, from the API to the screen to the deploy.
