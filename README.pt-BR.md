@@ -4,6 +4,12 @@
 
 <p align="center"><img src="assets/typing-pt.svg" alt="APIs em Node.js, interfaces em Vue 3, bancos PostgreSQL e deploy com Docker"></p>
 
+<h2 align="center">Vídeo de apresentação</h2>
+
+<p align="center"><a href="assets/video/reel-pt.mp4"><img src="assets/video/reel-pt.webp" width="720" alt="Trecho animado do vídeo de apresentação de Matheus, com um robô que mostra tecnologias e projetos"></a></p>
+
+<p align="center"><a href="assets/video/reel-pt.mp4">Assistir ao vídeo completo, com som (58 segundos)</a></p>
+
 <h2 align="center">Sobre mim</h2>
 
 Sou o Matheus, desenvolvedor full stack de Belém, na Amazônia. Trabalho com software desde 2018 e hoje meu foco é **Node.js e Vue**, da API à tela e ao deploy.
